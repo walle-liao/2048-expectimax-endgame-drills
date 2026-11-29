@@ -1,0 +1,114 @@
+[
+  {
+    "id": "corner-anchor",
+    "level": "beginner",
+    "title": "1. Corner Anchor Lock",
+    "grid": [0,0,2,4, 0,2,8,0, 256,16,4,2, 256,64,32,16],
+    "solution": [{"dir": "down"}],
+    "takeaway": "Always merge toward your chosen anchor corner rather than lifting big tiles off the edge."
+  },
+  {
+    "id": "full-row-shield",
+    "level": "beginner",
+    "title": "2. Full-Row Shield",
+    "grid": [0,2,0,4, 0,0,2,8, 2,4,8,16, 512,128,64,0],
+    "solution": [{"dir": "down"}, {"dir": "right"}],
+    "takeaway": "Fill all 4 squares of the anchor row before sliding horizontally away from your corner."
+  },
+  {
+    "id": "snake-cascade",
+    "level": "beginner",
+    "title": "3. Monotonic Snake Chain",
+    "grid": [0,0,2,4, 0,2,8,16, 4,16,32,64, 512,256,128,64],
+    "solution": [{"dir": "down"}, {"dir": "left"}, {"dir": "left"}, {"dir": "left"}],
+    "takeaway": "Stack descending powers along one wall and feed the tail from above to trigger 4-move cascades."
+  },
+  {
+    "id": "breathing-rescue",
+    "level": "intermediate",
+    "title": "4. Zero-Empty Survival Rescue",
+    "grid": [2,2,4,8, 8,16,4,2, 16,16,32,32, 512,256,128,64],
+    "solution": [{"dir": "right"}, {"dir": "down"}],
+    "takeaway": "When 0 empty cells remain, choose the swipe that opens maximum space AND aligns the next big pair."
+  },
+  {
+    "id": "forced-up-recovery",
+    "level": "intermediate",
+    "title": "5. Forced-Up Corner Rescue",
+    "grid": [0,0,2,4, 0,4,8,16, 512,128,64,32, 2,2,16,8],
+    "solution": [{"dir": "right"}, {"dir": "down"}],
+    "takeaway": "Use the full row above as a clamp, merge the bottom scraps away from the corner, then drop 512 home."
+  },
+  {
+    "id": "center-trap-rescue",
+    "level": "intermediate",
+    "title": "6. Center Island Rescue",
+    "grid": [0,0,2,4, 2,256,16,8, 2,32,64,16, 16,64,128,32],
+    "solution": [{"dir": "down"}, {"dir": "left"}],
+    "takeaway": "Clear the thinnest barrier between a stranded center tile and an outer wall first."
+  },
+  {
+    "id": "column-alignment",
+    "level": "pro",
+    "title": "7. Column Alignment Double-Merge",
+    "grid": [0,0,0,2, 0,4,8,16, 64,64,32,32, 512,256,128,64],
+    "solution": [{"dir": "right"}, {"dir": "down"}, {"dir": "left"}, {"dir": "left"}],
+    "takeaway": "Check which column merged tiles land in so 128 stacks over 128 and 64 over 64 simultaneously."
+  },
+  {
+    "id": "crown-2048-endgame",
+    "level": "pro",
+    "title": "8. Crown 2048 Endgame Finish",
+    "grid": [0,0,2,4, 0,2,8,16, 4,32,64,128, 1024,512,256,128],
+    "solution": [{"dir": "down"}, {"dir": "left"}, {"dir": "left"}, {"dir": "left"}],
+    "takeaway": "Standard [1024, 512, 256, 128] anchor blueprint with a second 128 above the tail."
+  },
+  {
+    "id": "chaos-spawn-bait-rescue",
+    "level": "pro",
+    "title": "9. 1-Empty Chaos Spawn-Bait Rescue",
+    "grid": [0,8,32,2, 2,128,8,4, 32,8,256,32, 4,2,16,4],
+    "solution": [
+      {"dir": "left", "spawnAfter": {"index": 3, "value": 2}},
+      {"dir": "right"},
+      {"dir": "down"},
+      {"dir": "right"}
+    ],
+    "takeaway": "With 1 empty cell and 0 immediate merges, guide the empty cell onto a 2-4-8 ladder so the spawn unlocks a 4->8->16 breakout."
+  },
+  {
+    "id": "wedge-untangle-rescue",
+    "level": "pro",
+    "title": "10. Wedge Lock Untangle",
+    "grid": [4,2,8,4, 8,128,32,2, 0,16,16,8, 256,128,64,4],
+    "solution": [{"dir": "right"}, {"dir": "down"}, {"dir": "left"}],
+    "takeaway": "Pull a single small wedge tile sideways out from between matching big tiles before collapsing."
+  },
+  {
+    "id": "life-or-death-spawn-choice",
+    "level": "pro",
+    "title": "11. 90% Instant Death vs 100% Double-Merge Rescue",
+    "grid": [2,8,4,2, 4,128,256,8, 32,2,8,4, 4,2,4,2],
+    "solution": [
+      {"dir": "down", "spawnAfter": {"index": 1, "value": 2}},
+      {"dir": "right"},
+      {"dir": "up"},
+      {"dir": "left"}
+    ],
+    "takeaway": "In a 0-empty fork, check BOTH where the merged tile lands AND where the lone empty square opens. Up dies 90% on a 2 spawn; Down guarantees a 100% double-merge and evacuates 128 to the wall."
+  },
+  {
+    "id": "move240-zero-empty-chain",
+    "level": "pro",
+    "title": "12. 0-Empty 5-Move Survival Chain",
+    "grid": [2,8,32,2, 32,128,8,4, 4,8,256,32, 2,2,16,4],
+    "solution": [
+      {"dir": "left", "spawnAfter": {"index": 15, "value": 2}},
+      {"dir": "up"},
+      {"dir": "right"},
+      {"dir": "down"},
+      {"dir": "left"}
+    ],
+    "takeaway": "Trace baton-pass merges 3 moves ahead (2+2->4 under 4, 4+4->8 beside 8, 8+8->16 over 16, 16+16->32 beside 32) to open 5 empty cells from a 0-empty crisis."
+  }
+]
